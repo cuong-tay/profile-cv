@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --bg-base: #070b12;
+  --bg-fade: #070b12;
+  --grid-line: rgba(64, 215, 255, 0.11);
+  --grid-cross: rgba(116, 132, 255, 0.08);
+  --chip-border: rgba(132, 219, 255, 0.12);
+  --chip-bg: rgba(6, 14, 25, 0.46);
+  --glyph-primary: #73ecff;
+  --glyph-secondary: rgba(167, 136, 255, 0.72);
+}
+
+html {
+  background: var(--bg-base);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(0, 229, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(124, 58, 237, 0.14), transparent 24%),
+    linear-gradient(180deg, #070b12 0%, #09101a 45%, #070b12 100%);
+  color: #ecf6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.24);
+}
+
+@layer base {
+  body {
+    @apply font-serif-body;
+    background-color: transparent;
+  }
+
+  .font-serif-display {
+    font-family: var(--font-display), serif;
+  }
+
+  .font-serif-body {
+    font-family: var(--font-body), serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), monospace;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.aurora-field {
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(0, 229, 255, 0.14), transparent 24%),
+    radial-gradient(circle at 82% 16%, rgba(124, 58, 237, 0.15), transparent 26%),
+    radial-gradient(circle at 68% 72%, rgba(16, 185, 129, 0.1), transparent 24%),
+    linear-gradient(180deg, rgba(8, 12, 20, 0.18), rgba(5, 8, 14, 0.5));
+  filter: saturate(1.05);
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-cross) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-pan 24s linear infinite;
+  mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+}
+
+.circuit-mask {
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(0, 229, 255, 0.13) 8% 8.1%, transparent 8.1% 100%),
+    linear-gradient(90deg, transparent 0 32%, rgba(124, 58, 237, 0.12) 32% 32.1%, transparent 32.1% 100%),
+    linear-gradient(90deg, transparent 0 74%, rgba(16, 185, 129, 0.1) 74% 74.1%, transparent 74.1% 100%),
+    linear-gradient(0deg, transparent 0 24%, rgba(0, 229, 255, 0.07) 24% 24.1%, transparent 24.1% 100%),
+    linear-gradient(0deg, transparent 0 64%, rgba(124, 58, 237, 0.06) 64% 64.1%, transparent 64.1% 100%);
+  transform: skewY(-3deg);
+}
+
+.bg-base {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(0, 229, 255, 0.08), transparent 26%),
+    radial-gradient(circle at 88% 10%, rgba(124, 58, 237, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(7, 11, 18, 0.82), rgba(7, 11, 18, 0.97));
+}
+
+.bg-fade {
+  background: linear-gradient(to top, var(--bg-fade), color-mix(in srgb, var(--bg-fade) 82%, transparent) 62%, transparent);
+}
+
+.data-lane {
+  animation: data-lane 7s ease-in-out infinite;
+}
+
+.data-lane-b {
+  animation-delay: 1.6s;
+}
+
+.data-lane-c {
+  animation-delay: 3.2s;
+}
+
+.flow-line::after {
+  animation: flow-dot 1.8s ease-in-out infinite;
+  background: #00e5ff;
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+  content: "";
+  height: 7px;
+  left: -3px;
+  position: absolute;
+  top: 0;
+  width: 7px;
+}
+
+.signal-bars {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 236, 255, 0.26) 0 7px,
+      transparent 7px 12px
+    );
+  animation: signal-shift 1.5s linear infinite;
+}
+
+.glyph-chip {
+  align-items: center;
+  animation: glyph-float 9s ease-in-out infinite;
+  background: var(--chip-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--chip-border);
+  border-radius: 24px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.25);
+  color: var(--glyph-primary);
+  display: flex;
+  height: 88px;
+  justify-content: center;
+  width: 88px;
+}
+
+.glyph-stroke {
+  stroke: var(--glyph-primary);
+  stroke-width: 2;
+}
+
+.glyph-stroke-soft {
+  stroke: var(--glyph-secondary);
+  stroke-width: 2;
+}
+
+.wireframe-ring {
+  animation: ring-spin 24s linear infinite;
+  border: 1px solid rgba(64, 215, 255, 0.14);
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 0 0 18px rgba(255, 255, 255, 0.02),
+    inset 0 0 0 42px rgba(64, 215, 255, 0.05);
+  opacity: 0.9;
+}
+
+.wireframe-ring::before,
+.wireframe-ring::after {
+  border: 1px dashed rgba(124, 58, 237, 0.18);
+  border-radius: inherit;
+  content: "";
+  inset: 16%;
+  position: absolute;
+}
+
+.wireframe-ring::after {
+  border-color: rgba(16, 185, 129, 0.14);
+  border-style: solid;
+  inset: 33%;
+}
+
+.wireframe-ring-b {
+  animation-direction: reverse;
+}
+
+.neural-stage {
+  display: block;
+  filter: saturate(1.08);
+  opacity: 0.98;
+}
+
+.noise-mask {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(0, 229, 255, 0.06) 0.5px, transparent 0.5px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+  mix-blend-mode: screen;
+}
+
+.radial-orb {
+  animation: orb-float 16s ease-in-out infinite alternate;
+  border-radius: 9999px;
+  filter: blur(24px);
+}
+
+.radial-orb-a {
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.12), transparent 68%);
+}
+
+.radial-orb-b {
+  animation-delay: 2.2s;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.14), transparent 70%);
+}
+
+.radial-orb-c {
+  animation-delay: 4.4s;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1), transparent 72%);
+}
+
+.scan-beam {
+  animation: scan-pass 10s linear infinite;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 229, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0.02) 52%,
+    transparent 100%
+  );
+  filter: blur(2px);
+}
+
+.typed-cursor {
+  animation: typed-blink 0.82s infinite;
+  background: currentColor;
+  display: inline-block;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  width: 2px;
+}
+
+.hero-scroll-line {
+  background: linear-gradient(to bottom, rgba(0, 229, 255, 0.92), transparent);
+  animation: scroll-pulse 2s infinite;
+}
+
+@keyframes grid-pan {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 48px 48px, 48px 48px;
+  }
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.03);
+  }
+}
+
+@keyframes data-lane {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translateX(-8%);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(14%);
+  }
+}
+
+@keyframes flow-dot {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(32px);
+  }
+}
+
+@keyframes signal-shift {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes glyph-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes scan-pass {
+  from {
+    transform: translateY(-28vh);
+  }
+  to {
+    transform: translateY(82vh);
+  }
+}
+
+@keyframes typed-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes scroll-pulse {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
