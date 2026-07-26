@@ -141,8 +141,8 @@ export default function HomePage() {
           <Reveal>
             <SectionHeading
               eyebrow="Experience"
-              title="Backend work with product constraints."
-              description="Furniture commerce APIs, relational modeling, filtering, sorting, and maintainable Spring Boot structure."
+              title="Backend work across product and platform systems."
+              description="Spring Boot microservices, event-driven Kafka workflows, furniture commerce APIs, relational modeling, filtering, sorting, and maintainable backend structure."
             />
           </Reveal>
 

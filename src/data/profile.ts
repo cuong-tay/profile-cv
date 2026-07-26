@@ -42,6 +42,19 @@ export const profile: Profile = {
   ],
   experience: [
     {
+      company: "Viettel Software",
+      role: "Backend Developer",
+      period: "Jun 2026 - Present",
+      summary:
+        "Developing scalable Spring Boot microservices and event-driven backend workflows for high-throughput systems.",
+      bullets: [
+        "Designed and developed scalable microservices and RESTful APIs with Java Spring Boot.",
+        "Integrated Apache Kafka for asynchronous, event-driven communication between services.",
+        "Implemented optimized CRUD operations and database management for high-throughput data workflows.",
+        "Collaborated with cross-functional teams to debug multi-service workflows and improve system performance.",
+      ],
+    },
+    {
       company: "GM Solutions Joint Stock Company",
       role: "Intern Backend Developer",
       period: "Feb 2026 - May 2026",
